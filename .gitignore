@@ -1,0 +1,7 @@
+.venv/
+.idea/
+__pycache__/
+config.py
+categories.csv
+expenses.csv
+balances.csv
