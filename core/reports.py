@@ -20,7 +20,7 @@ def build_report(user_id, month):
         found = bal[bal["category"] == row["category"]]["spent"]
         spents.append(int(found.iloc[0]) if len(found) > 0 else 0)
 
-    # --- Текстовое сообщение ---
+    # Текстовое сообщение 
     lines = ["Итоги за " + month + ":", ""]
     for name, limit, spent in zip(names, limits, spents):
         left = limit - spent
