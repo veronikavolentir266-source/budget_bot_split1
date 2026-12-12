@@ -109,3 +109,25 @@ def set_limit(user_id, category, limit):
     mask = (df["user_id"] == user_id) and (df["category"] == category) and (df["month"] == month)
     df.loc[mask, "remaining"] = limit - df.loc[mask, "spent"]
     df.to_csv(BALANCES_FILE, index=False, encoding=ENCODING)
+    
+def check_budget(amount, limit):
+    if amount <= 0:
+        return "Значение должно быть больше 0"
+    if limit <= 0:
+        return "Бюджет должен быть больше 0"
+    remaining = limit - amount
+    if remaining < 0:
+        return "Бюджет превышен"
+    if remaining == 0:
+        return "Бюджет исчерпан"
+    if remaining < limit * 0.2:
+        return "Почти закончился бюджет"
+    return "Бюджет соблюден"
+
+def test_check_budget():
+    assert check_budget(100, 500) == "Бюджет соблюден"
+    assert check_budget(500, 500) == "Бюджет исчерпан"
+    assert check_budget(600, 500) == "Бюджет превышен"
+    assert check_budget(450, 500) == "Почти закончился бюджет"
+    assert check_budget(-10, 500) == "Значение должно быть больше нуля"
+    assert check_budget(100, 0) == "Бюджет должен быть больше нуля"
