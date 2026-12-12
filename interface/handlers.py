@@ -14,7 +14,6 @@ bot = telebot.TeleBot(TOKEN)
 
 user_state = {}
 
-
 def send_report(chat_id, user_id, month):
 
     text, image = build_report(user_id, month)
@@ -23,8 +22,6 @@ def send_report(chat_id, user_id, month):
         bot.send_photo(chat_id, image, caption="Расходы за " + month)
 
     bot.send_message(chat_id, text)
-
-
 def handle_start(message):
 
     user_id = message.from_user.id
@@ -51,10 +48,8 @@ def handle_start(message):
 def handle_restart(message):
 
     user_id = message.from_user.id
-
     reset_user(user_id)
     handle_start(message)
-
 
 def handle_text(message):
 
