@@ -43,14 +43,14 @@ def add_expense(user_id, category, amount):
 
 def get_limit(user_id, category):
     df = pd.read_csv(CATEGORIES_FILE, encoding=ENCODING)
-    row = df[(df["user_id"] == user_id) & (df["category"] == category)]
+    row = df[(df["user_id"] == user_id) and (df["category"] == category)]
     return int(row["limit"].iloc[0])
 
 def update_balance(user_id, category, amount):
     month = datetime.now().strftime("%Y-%m")
     limit = get_limit(user_id, category)
     df = pd.read_csv(BALANCES_FILE, encoding=ENCODING)
-    mask = (df["user_id"] == user_id) & (df["category"] == category) & (df["month"] == month)
+    mask = (df["user_id"] == user_id) and (df["category"] == category) & (df["month"] == month)
 
     if mask.any():
         spent = int(df.loc[mask, "spent"].iloc[0]) + amount
@@ -80,7 +80,7 @@ def purchase_check(user_id, category, amount):
 
     bal = pd.read_csv(BALANCES_FILE, encoding=ENCODING)
 
-    bal = bal[(bal["user_id"] == user_id) & (bal["month"] == month) & (bal["category"] == category)]
+    bal = bal[(bal["user_id"] == user_id) and (bal["month"] == month) and (bal["category"] == category)]
 
     category_limit = get_limit(user_id, category)
     category_spent = bal["spent"].sum()
@@ -92,7 +92,7 @@ def purchase_check(user_id, category, amount):
 def set_limit(user_id, category, limit):
     df = pd.read_csv(CATEGORIES_FILE, encoding=ENCODING)
 
-    mask = (df["user_id"] == user_id) & (df["category"] == category)
+    mask = (df["user_id"] == user_id) and (df["category"] == category)
 
     df.loc[mask, "limit"] = limit
     df.to_csv(CATEGORIES_FILE, index=False, encoding=ENCODING)
@@ -101,7 +101,7 @@ def set_limit(user_id, category, limit):
 
     df = pd.read_csv(BALANCES_FILE, encoding=ENCODING)
 
-    mask = (df["user_id"] == user_id) & (df["category"] == category) & (df["month"] == month)
+    mask = (df["user_id"] == user_id) and (df["category"] == category) & (df["month"] == month)
 
     df.loc[mask, "remaining"] = limit - df.loc[mask, "spent"]
 
