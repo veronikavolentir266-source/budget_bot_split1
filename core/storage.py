@@ -106,6 +106,6 @@ def set_limit(user_id, category, limit):
     
     month = datetime.now().strftime("%Y-%m")
     df = pd.read_csv(BALANCES_FILE, encoding=ENCODING)
-    mask = (df["user_id"] == user_id) and (df["category"] == category) & (df["month"] == month)
+    mask = (df["user_id"] == user_id) and (df["category"] == category) and (df["month"] == month)
     df.loc[mask, "remaining"] = limit - df.loc[mask, "spent"]
     df.to_csv(BALANCES_FILE, index=False, encoding=ENCODING)
