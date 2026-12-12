@@ -17,7 +17,7 @@ def build_report(user_id, month):
 
     names, limits, spents = [], [], []
 
-    for _, row in cats.iterrows():
+    for i, row in cats.iterrows():
         names.append(row["category"])
         limits.append(int(row["limit"]))
 
